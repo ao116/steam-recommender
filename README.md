@@ -144,3 +144,23 @@ Since interaction timestamps are unavailable, temporal splitting
 is not possible with the current dataset.
 
 Implementation is planned for the next development session.
+
+### Train/Test Splitting
+
+- Used positive interactions (playtime ≥ 60 minutes).
+- Implemented an approximately 80/20 per-user random split using BigQuery.
+- Users with fewer than five positive interactions are included only in the training dataset.
+- Stored the split in a dedicated `interactions_split` table.
+
+| Metric | Training | Testing |
+|---|---:|---:|
+| Interactions | 1,867,394 | 433,475 |
+| Unique users | 67,297 | 56,834 |
+| Interaction percentage | 81.16% | 18.84% |
+
+Validated interaction counts, user coverage, duplicate interactions, train/test overlap, and per-user test allocation.
+
+**Limitations:**
+- A random split was used because interaction timestamps are unavailable.
+- The split uses BigQuery's `RAND()` function. The stored split remains fixed, but recreating the table may produce a different split.
+- Evaluation excludes users with fewer than five positive interactions.
