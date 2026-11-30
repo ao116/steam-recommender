@@ -164,3 +164,27 @@ Validated interaction counts, user coverage, duplicate interactions, train/test 
 - A random split was used because interaction timestamps are unavailable.
 - The split uses BigQuery's `RAND()` function. The stored split remains fixed, but recreating the table may produce a different split.
 - Evaluation excludes users with fewer than five positive interactions.
+
+
+### Popularity-Based Baseline
+
+Implemented a popularity-based recommendation model using positive training interactions.
+
+The model ranks games by the number of positive training interactions and recommends the top K games while excluding games in the user's training history.
+
+**Evaluation:**
+- 56,834 testing users
+- Top 10 recommendations per user
+- Binary relevance
+- Macro-averaged evaluation metrics
+
+| Model | Precision@10 | Recall@10 | NDCG@10 |
+|---|---:|---:|---:|
+| Popularity-based | 0.1157 | 0.2134 | 0.2217 |
+
+**Limitations:**
+- The model does not learn individual user preferences.
+- Recommendations are biased toward popular games.
+- Evaluation measures recovery of randomly held-out historical interactions rather than future user behavior.
+
+These results establish a baseline for evaluating future personalized recommendation models.
